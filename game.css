@@ -52,3 +52,36 @@ div.spells[data-v-93209648]{display:flex;flex-flow:column nowrap;padding:var(--s
 
 
 html[lang="zh-CN"] body{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif}html[lang="zh-CN"] button{font-family:inherit}html[lang="zh-CN"] .menu-item{white-space:nowrap}
+div.quickbar.alt-rows.bot-bar {
+ display:grid; grid-template-columns:repeat(10,minmax(0,1fr)) minmax(0,auto);
+ gap:4px; flex:0 0 auto; align-items:stretch; box-sizing:border-box;
+ padding:5px 8px; width:100%; max-height:none;
+}
+.alt-rows .quickslot[data-v-b8a6c1c7] {
+ display:flex;align-items:center;justify-content:center;gap:5px;
+ box-sizing:border-box;min-width:0;min-height:0;max-height:none;height:34px;
+ margin:0;padding:0 4px;cursor:default;border-radius:4px;
+ font-size:14px;white-space:nowrap;overflow:hidden;
+}
+.alt-rows .quickslot.assigned {cursor:pointer;padding-right:15px}
+.alt-rows .quickslot.assigned:hover {border-color:currentColor}
+.alt-rows .slot-key {font:600 12px system-ui;opacity:.8;flex:none}
+.alt-rows .alternate .slot-key {color:#137495;opacity:1}
+.darkmode .alt-rows .alternate .slot-key {color:#85d8ed}
+.alt-rows .slot-value {overflow:hidden;text-overflow:ellipsis}
+.alt-rows .quickslot .remove {height:15px;width:15px;line-height:13px;margin:0;min-width:0;min-height:0}
+.alt-rows .bind-tip {grid-column:11;grid-row:1/3;align-self:center;font-size:12px;max-width:11em;line-height:1.6;padding:0 8px;text-align:center;opacity:.85}
+@media(max-width:1420px){
+ div.quickbar.alt-rows.bot-bar{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .alt-rows .bind-tip{display:none}
+}
+@media(max-width:1150px){
+ .alt-rows .quickslot[data-v-b8a6c1c7]{flex-direction:column;gap:0;height:42px;padding:0 2px}
+ .alt-rows .slot-value{max-width:100%;font-size:12px}
+}
+@media(max-width:600px){
+ div.quickbar.alt-rows.bot-bar{gap:2px;padding:3px}
+ .alt-rows .slot-key{font-size:9px}
+ .alt-rows .assigned .slot-key{align-self:flex-start}
+ .alt-rows .quickslot.assigned{justify-content:space-between;padding:1px 0 2px}
+}
